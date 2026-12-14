@@ -1,100 +1,180 @@
 ---
-import { platforms, alsoUse } from '../data/site';
+import { platforms, otherSkills, levelNames } from '../data/site';
+
+const steps = [1, 2, 3, 4, 5];
 ---
 
-<section class="platforms" id="platforms" aria-labelledby="platforms-title">
-  <h2 id="platforms-title" class="sr-only">Platforms I work on</h2>
+<section class="skills" id="skills" aria-labelledby="skills-title">
   <div class="wrap">
-    <ul class="list">
+    <div class="head">
+      <h2 id="skills-title">Skills</h2>
+      <p class="key muted">
+        <span class="meter small" aria-hidden="true">{steps.map((n) => <i class={n <= 5 ? 'on' : ''} />)}</span>
+        5 of 5 = Expert
+      </p>
+    </div>
+
+    <ul class="platforms">
       {
         platforms.map((p) => (
           <li>
-            <a href="#work" data-filter-link={p.id}>
-              <span class="name">{p.name}</span>
-              <span class="use">{p.use}</span>
+            <a href="#work" data-filter-link={p.id} aria-label={`${p.name}: ${levelNames[p.level]}, ${p.level} of 5. Show ${p.name} work`}>
+              <span class="top">
+                <span class="name">{p.name}</span>
+                <span class="use">{p.use}</span>
+              </span>
+              <span class="meter" aria-hidden="true">
+                {steps.map((n) => <i class={n <= p.level ? 'on' : ''} />)}
+              </span>
+              <span class="level">
+                {levelNames[p.level]} <span class="muted">{p.level}/5</span>
+              </span>
             </a>
           </li>
         ))
       }
     </ul>
-    <p class="also"><span class="muted">Also:</span> {alsoUse.join(', ')}</p>
+
+    <ul class="others" aria-label="Other skills">
+      {
+        otherSkills.map((s) => (
+          <li>
+            <span class="other-name">{s.name}</span>
+            <span class="meter small" aria-hidden="true">
+              {steps.map((n) => <i class={n <= s.level ? 'on' : ''} />)}
+            </span>
+            <span class="sr-only">
+              {levelNames[s.level]}, {s.level} of 5
+            </span>
+            <span class="other-level muted" aria-hidden="true">{levelNames[s.level]}</span>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </section>
 
 <style>
-  .platforms {
+  .skills {
     background: var(--band);
     border-bottom: 1px solid var(--rule);
+    padding-block: 2.5rem 2rem;
   }
-  .list {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    border-bottom: 1px solid var(--rule);
-  }
-  .list li + li {
-    border-left: 1px solid var(--rule);
-  }
-  .list a {
+  .head {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     gap: 1rem;
-    padding: 1.35rem 1.5rem;
-    transition: background-color 0.2s;
+    flex-wrap: wrap;
+    margin-bottom: 1.25rem;
   }
-  .list li:first-child a {
-    padding-left: 0;
+  h2 {
+    font-size: 1.35rem;
+    font-weight: 700;
   }
-  .list a:hover {
+  .key {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.85rem;
+  }
+
+  .meter {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+  }
+  .meter i {
+    height: 8px;
+    background: var(--rule-strong);
+  }
+  .meter i.on {
+    background: var(--accent);
+  }
+  .meter.small {
+    width: 5.5rem;
+  }
+  .meter.small i {
+    height: 6px;
+  }
+
+  .platforms {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+  }
+  .platforms a {
+    display: grid;
+    gap: 0.9rem;
+    height: 100%;
+    padding: 1.2rem 1.25rem 1.1rem;
     background: var(--raised);
+    border: 1px solid var(--rule);
+    transition: border-color 0.2s;
   }
-  .list li:first-child a:hover {
-    background: none;
+  .platforms a:hover {
+    border-color: var(--accent);
   }
-  .list a:hover .name {
+  .platforms a:hover .name {
     color: var(--accent-ink);
+  }
+  .top {
+    display: grid;
+    gap: 0.15rem;
   }
   .name {
     font-weight: 700;
-    font-size: 1.05rem;
+    font-size: 1.15rem;
     transition: color 0.2s;
   }
   .use {
     color: var(--muted);
     font-size: 0.88rem;
-    text-align: right;
   }
-  .also {
-    padding-block: 0.9rem;
-    font-size: 0.92rem;
-    color: var(--ink-2);
+  .level {
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .level .muted {
+    font-weight: 400;
+    margin-left: 0.25rem;
+    font-variant-numeric: tabular-nums;
   }
 
-  @media (max-width: 900px) {
-    .list {
+  .others {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-top: 1.25rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--rule);
+  }
+  .others li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.92rem;
+  }
+  .other-name {
+    flex: 1;
+    white-space: nowrap;
+    color: var(--ink-2);
+  }
+  .other-level {
+    width: 4.75rem;
+    font-size: 0.82rem;
+  }
+
+  @media (max-width: 1000px) {
+    .platforms,
+    .others {
       grid-template-columns: 1fr 1fr;
     }
-    .list li:nth-child(3) {
-      border-left: 0;
-    }
-    .list li:nth-child(n + 3) {
-      border-top: 1px solid var(--rule);
-    }
-    .list li:nth-child(odd) a {
-      padding-left: 0;
-    }
   }
-  @media (max-width: 520px) {
-    .list {
+  @media (max-width: 540px) {
+    .platforms,
+    .others {
       grid-template-columns: 1fr;
-    }
-    .list li + li {
-      border-left: 0;
-      border-top: 1px solid var(--rule);
-    }
-    .list a {
-      padding-left: 0;
-      padding-right: 0;
     }
   }
 </style>

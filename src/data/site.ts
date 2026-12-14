@@ -29,16 +29,25 @@ export const facts = [
   { value: '2020', label: 'leading since' },
 ];
 
+// Skill scale: level is 1-5 (5 = Expert, 4 = Advanced, 3 = Proficient).
+// These are your own ratings: adjust any number and the bars update.
+export const levelNames = ['', 'Beginner', 'Familiar', 'Proficient', 'Advanced', 'Expert'];
+
 export const platforms = [
-  { id: 'wordpress', name: 'WordPress', use: 'sites' },
-  { id: 'elementor', name: 'Elementor', use: 'page building' },
-  { id: 'clickfunnels', name: 'ClickFunnels', use: 'funnels' },
-  { id: 'ghl', name: 'GoHighLevel', use: 'CRM & automation' },
+  { id: 'wordpress', name: 'WordPress', use: 'Sites', level: 5 },
+  { id: 'elementor', name: 'Elementor', use: 'Page building', level: 5 },
+  { id: 'clickfunnels', name: 'ClickFunnels', use: 'Funnels', level: 4 },
+  { id: 'ghl', name: 'GoHighLevel', use: 'CRM & automation', level: 4 },
 ] as const;
 
 export type PlatformId = (typeof platforms)[number]['id'];
 
-export const alsoUse = ['HTML', 'CSS', 'JavaScript', 'SEO', 'Landing pages', 'Responsive builds'];
+export const otherSkills = [
+  { name: 'Landing pages', level: 5 },
+  { name: 'Responsive builds', level: 4 },
+  { name: 'HTML & CSS', level: 4 },
+  { name: 'SEO', level: 4 },
+];
 
 // Placeholder projects. Replace with your best real work when ready:
 // add `live: 'https://...'` and `image: '/work/name.jpg'`, and remove `soon`.

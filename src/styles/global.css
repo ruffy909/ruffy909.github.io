@@ -1,22 +1,22 @@
 /* ── Tokens ─────────────────────────────────────────────── */
 :root,
 [data-theme='dark'] {
-  --ground: #0f1011;
-  --band: #141618;
-  --raised: #17191b;
-  --stripe-a: #1b1e21;
-  --stripe-b: #1f2225;
-  --grid-line: #1d1f22;
-  --ink: #ecebe6;
-  --ink-2: #c3c2bc;
-  --muted: #94938d;
-  --rule: #2a2c2f;
-  --rule-strong: #3a3d41;
+  --ground: #1b1d21;
+  --band: #212429;
+  --raised: #282b31;
+  --stripe-a: #2a2d33;
+  --stripe-b: #2f3239;
+  --grid-line: #272a30;
+  --ink: #f1f0eb;
+  --ink-2: #d0cfc9;
+  --muted: #a6a59f;
+  --rule: #363a40;
+  --rule-strong: #4b4f56;
   --accent: #4fd69c;
   --accent-hover: #6be3ae;
-  --on-accent: #0b0c0d;
+  --on-accent: #101214;
   --accent-ink: #4fd69c; /* accent used as text */
-  --fade: 15, 16, 17;
+  --fade: 27, 29, 33;
   color-scheme: dark;
 }
 
