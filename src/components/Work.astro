@@ -1,0 +1,170 @@
+---
+import { projects, platforms } from '../data/site';
+
+const nameOf = (id: string) => platforms.find((p) => p.id === id)?.name ?? id;
+---
+
+<section class="section work" id="work" aria-labelledby="work-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="section-title" id="work-title">Selected work</h2>
+      <div class="filters" role="group" aria-label="Filter work by platform">
+        <button type="button" class="filter" aria-pressed="true" data-filter="all">All</button>
+        {
+          platforms.map((p) => (
+            <button type="button" class="filter" aria-pressed="false" data-filter={p.id}>
+              {p.name}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <ul class="cards">
+      {
+        projects.map((p) => (
+          <li class="card" data-platforms={p.platforms.join(' ')}>
+            <div class="shot" aria-hidden={p.image ? undefined : 'true'}>
+              {p.image && <img src={p.image} alt={`Screenshot of ${p.title}`} loading="lazy" width="800" height="500" />}
+            </div>
+            <div class="meta">
+              <h3>{p.title}</h3>
+              <p class="tags">
+                {p.platforms.map(nameOf).join(' + ')} · {p.did}
+              </p>
+              <p class="summary">{p.summary}</p>
+              {p.live ? (
+                <a class="live" href={p.live} target="_blank" rel="noopener noreferrer">
+                  View live site<span class="sr-only"> for {p.title} (opens in a new tab)</span>
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+                </a>
+              ) : (
+                p.soon && <p class="soon mono">Case study coming soon</p>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .work {
+    background: var(--band);
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .filter {
+    min-height: 2.5rem;
+    padding: 0.4rem 0.95rem;
+    border: 1px solid var(--rule);
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+  }
+  .filter:hover {
+    color: var(--ink);
+    border-color: var(--rule-strong);
+  }
+  .filter[aria-pressed='true'] {
+    color: var(--on-accent);
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: 1.25rem;
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    background: var(--raised);
+    border: 1px solid var(--rule);
+    transition:
+      opacity 0.35s var(--ease),
+      border-color 0.2s;
+  }
+  .card:hover {
+    border-color: var(--rule-strong);
+  }
+  .card.dim {
+    opacity: 0.28;
+  }
+  .shot {
+    aspect-ratio: 16 / 10;
+    border-bottom: 1px solid var(--rule);
+    background: repeating-linear-gradient(135deg, var(--stripe-a) 0 10px, var(--stripe-b) 10px 20px);
+    overflow: hidden;
+  }
+  .shot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .meta {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 1.1rem 1.2rem 1.25rem;
+  }
+  h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+  .tags {
+    margin-top: 0.3rem;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .summary {
+    margin-top: 0.75rem;
+    font-size: 0.95rem;
+    color: var(--ink-2);
+    line-height: 1.55;
+  }
+  .soon,
+  .live {
+    margin-top: auto;
+    padding-top: 1rem;
+    font-size: 0.82rem;
+    color: var(--accent-ink);
+  }
+  .live {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 700;
+    font-size: 0.92rem;
+  }
+  .live:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+</style>
+
+<script>
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+  const cards = [...document.querySelectorAll<HTMLElement>('.card[data-platforms]')];
+
+  const apply = (id: string) => {
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === id)));
+    cards.forEach((c) => {
+      const match = id === 'all' || c.dataset.platforms!.split(' ').includes(id);
+      c.classList.toggle('dim', !match);
+    });
+  };
+
+  buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.filter!)));
+  document.querySelectorAll<HTMLAnchorElement>('[data-filter-link]').forEach((a) =>
+    a.addEventListener('click', () => apply(a.dataset.filterLink!)),
+  );
+</script>

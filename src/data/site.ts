@@ -1,128 +1,109 @@
 // ─────────────────────────────────────────────────────────────
 //  Edit everything about your portfolio from this one file.
+//  Rules: no em dashes, no design claims, no made-up numbers.
 // ─────────────────────────────────────────────────────────────
 
 export const site = {
   name: 'Ruffy John A. Manito',
-  role: 'Web Developer',
+  shortName: 'Ruffy Manito',
+  role: 'Web Developer & Project Technical Lead',
   location: 'Philippines',
+  timezone: 'GMT+8',
   email: 'ruffy909@gmail.com',
   url: 'https://ruffy909.github.io',
-  available: true, // shows the "Available for work" badge
-  headline: 'I build fast, accessible websites that people enjoy using.',
+  available: true, // shows "Available for projects" in the header
+  headline: 'I build and lead funnels and websites',
+  headlineTail: 'for agencies, from setup to launch day.',
   intro:
-    'Web developer focused on performance, clean design, and code that is easy to maintain. I turn ideas into polished products, from landing pages to complete sales funnels.',
+    'Project Technical Lead at Yes2Landing Page in Kuala Lumpur since 2020. I plan, build and ship landing pages, sales funnels and business sites, and guide the team that delivers them.',
   description:
-    'Portfolio of Ruffy John A. Manito, a web developer building fast, accessible and beautifully designed websites and web applications.',
-  resume: '', // e.g. '/resume.pdf' (put the file in /public)
-  socials: [
-    { label: 'GitHub', href: 'https://github.com/ruffy909' },
-    { label: 'LinkedIn', href: 'https://linkedin.com/in/your-username' },
-    { label: 'X', href: 'https://x.com/your-username' },
-  ],
+    'Ruffy John A. Manito builds and leads funnels and websites for agencies on WordPress, Elementor, ClickFunnels and GoHighLevel.',
+  photo: '', // e.g. '/ruffy.jpg' (put the file in /public). Empty shows a placeholder.
+  resume: '', // e.g. '/resume.pdf' (put the file in /public). Empty hides the button.
+  // Add LinkedIn here once you have the link, e.g. { label: 'LinkedIn', href: 'https://linkedin.com/in/...' }
+  socials: [{ label: 'GitHub', href: 'https://github.com/ruffy909' }],
 };
 
-export const about = [
-  "I'm a web developer who cares about the details: how a page loads, how it feels on a phone, and whether everyone can use it. I enjoy every part of building a site, but my favourite place is where design meets code.",
-  'When I start a project I focus on three things: speed, clarity, and maintainability. The result is websites that rank well, convert visitors, and are a pleasure to extend later.',
+export const facts = [
+  { value: '8+', label: 'years on the web' },
+  { value: '2020', label: 'leading since' },
 ];
 
-export const stats = [
-  { value: '8+', label: 'Years experience' },
-  { value: '25+', label: 'Projects shipped' },
-  { value: '100', label: 'Lighthouse scores' },
-];
+export const platforms = [
+  { id: 'wordpress', name: 'WordPress', use: 'sites' },
+  { id: 'elementor', name: 'Elementor', use: 'page building' },
+  { id: 'clickfunnels', name: 'ClickFunnels', use: 'funnels' },
+  { id: 'ghl', name: 'GoHighLevel', use: 'CRM & automation' },
+] as const;
 
-export const skills = [
-  {
-    group: 'Platforms & Builders',
-    items: ['WordPress', 'Elementor', 'ClickFunnels', 'GoHighLevel (GHL)'],
-  },
-  {
-    group: 'Web Basics',
-    items: ['HTML', 'CSS', 'JavaScript'],
-  },
-  {
-    group: 'Design',
-    items: ['Figma'],
-  },
-  {
-    group: 'Practices',
-    items: ['Responsive design', 'Accessibility', 'SEO', 'Web performance', 'Landing pages'],
-  },
-];
+export type PlatformId = (typeof platforms)[number]['id'];
 
-// Proficiency bars in the Toolkit section. `level` is 0-100.
-export const skillLevels = [
-  { name: 'WordPress', level: 95 },
-  { name: 'Elementor', level: 95 },
-  { name: 'ClickFunnels', level: 90 },
-  { name: 'GoHighLevel (GHL)', level: 90 },
-  { name: 'Landing pages', level: 92 },
-  { name: 'Responsive design', level: 90 },
-  { name: 'HTML & CSS', level: 88 },
-  { name: 'SEO', level: 85 },
-];
+export const alsoUse = ['HTML', 'CSS', 'JavaScript', 'SEO', 'Landing pages', 'Responsive builds'];
 
-export const projects = [
+// Placeholder projects. Replace with your best real work when ready:
+// add `live: 'https://...'` and `image: '/work/name.jpg'`, and remove `soon`.
+export const projects: {
+  title: string;
+  platforms: PlatformId[];
+  did: string;
+  summary: string;
+  live?: string;
+  image?: string;
+  soon?: boolean;
+}[] = [
   {
-    title: 'High-Converting Sales Funnel',
-    description:
-      'Multi-step sales funnel with opt-in, sales and thank-you pages, built to turn visitors into leads and customers.',
-    tags: ['ClickFunnels', 'Landing pages'],
-    live: 'https://example.com',
-    code: 'https://github.com/ruffy909',
-    featured: true,
+    title: 'High-converting sales funnel',
+    platforms: ['clickfunnels'],
+    did: 'Build & launch',
+    summary: 'Opt-in, sales and thank-you pages that turn visitors into leads and customers.',
+    soon: true,
   },
   {
-    title: 'Business Website',
-    description:
-      'Fast, responsive company website with custom page designs, contact forms and on-page SEO.',
-    tags: ['WordPress', 'Elementor', 'SEO'],
-    live: 'https://example.com',
-    code: 'https://github.com/ruffy909',
-    featured: true,
+    title: 'Business website',
+    platforms: ['wordpress', 'elementor'],
+    did: 'Build & launch',
+    summary: 'Fast, responsive company site with contact forms and on-page SEO.',
+    soon: true,
   },
   {
-    title: 'Funnel & CRM Automation',
-    description:
-      'Lead-capture funnel connected to a CRM pipeline with automated follow-up emails and SMS.',
-    tags: ['GoHighLevel (GHL)', 'Automation'],
-    live: '',
-    code: 'https://github.com/ruffy909',
-    featured: false,
+    title: 'Funnel & CRM automation',
+    platforms: ['ghl'],
+    did: 'Pipelines & follow-up',
+    summary: 'Lead-capture funnel connected to a CRM pipeline with automated email and SMS follow-up.',
+    soon: true,
   },
   {
-    title: 'Restaurant Website',
-    description:
-      'Responsive site with online menu, reservations form and a CMS so the owner can update content.',
-    tags: ['WordPress', 'Elementor', 'CSS'],
-    live: 'https://example.com',
-    code: '',
-    featured: false,
+    title: 'Restaurant website',
+    platforms: ['wordpress', 'elementor'],
+    did: 'Build & launch',
+    summary: 'Online menu, reservations form and an editor the owner can update without help.',
+    soon: true,
   },
 ];
 
 export const experience = [
   {
     role: 'Project Technical Lead',
-    company: 'Yes2Landing Page · Kuala Lumpur, Malaysia',
+    company: 'Yes2Landing Page',
+    place: 'Kuala Lumpur, Malaysia',
     period: '2020 - Present',
     summary:
-      'Leading the technical side of client projects: planning, building and launching high-converting landing pages and websites, and guiding the team from design to delivery.',
+      'Leading the technical side of client projects: planning, building and launching landing pages, funnels and websites, and guiding the team from kickoff to delivery.',
   },
   {
     role: 'WordPress Web Developer',
-    company: 'Night Birds Solutions · Philippines',
+    company: 'Night Birds Solutions',
+    place: 'Philippines',
     period: '2018 - 2020',
     summary:
-      'Built and maintained custom WordPress websites for clients, including themes, plugins, page builders and responsive layouts.',
+      'Built and maintained WordPress websites for clients, including themes, plugins, page builders and responsive layouts.',
   },
   {
     role: 'Customer Sales Representative',
-    company: 'Panasiatic Solutions · Philippines',
+    company: 'Panasiatic Solutions',
+    place: 'Philippines',
     period: '2017 - 2018',
     summary:
-      'Supported customers and drove sales, building the communication and client-handling skills I now bring to every web project.',
+      'Supported customers and drove sales, building the communication and client-handling skills I bring to every web project.',
   },
 ];

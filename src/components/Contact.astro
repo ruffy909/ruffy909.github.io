@@ -1,34 +1,42 @@
 ---
 import { site } from '../data/site';
+import CopyEmail from './CopyEmail.astro';
 ---
 
-<section class="section" id="contact">
-  <div class="container">
-    <div class="panel" data-reveal>
-      <div class="glow" aria-hidden="true"></div>
-      <p class="eyebrow">05 · Contact</p>
-      <h2 class="section-title">Have a project in mind?<br />Let's build it <span class="hl">together.</span></h2>
-      <p class="muted lead">
-        I'm currently taking on new projects. Send me a message and I'll get back to you within 24 hours.
+<section class="section contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap grid">
+    <div>
+      <h2 class="title" id="contact-title">Have a funnel or site to launch?</h2>
+      <p class="lede">
+        Tell me what you're building and when it needs to go live. I reply to every email, usually within a day.
       </p>
-
-      <div class="actions">
-        <a href={`mailto:${site.email}`} class="btn btn-primary">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-          Email me
-        </a>
-        <button type="button" class="btn copy" data-copy={site.email}>
-          <span data-copy-label>Copy email</span>
-        </button>
-      </div>
-
-      <ul class="socials">
+    </div>
+    <div class="actions">
+      <a class="btn btn-primary" href={`mailto:${site.email}?subject=Project%20enquiry`}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14"></rect><path d="m3 7 9 6 9-6"></path></svg>
+        Email Ruffy
+      </a>
+      <CopyEmail />
+      <ul class="links">
+        <li>{site.location} · {site.timezone}</li>
         {
           site.socials.map((s) => (
             <li>
-              <a href={s.href} target="_blank" rel="noopener noreferrer me">{s.label} ↗</a>
+              <a href={s.href} target="_blank" rel="noopener noreferrer me">
+                {s.label}
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
             </li>
           ))
+        }
+        {
+          site.resume && (
+            <li>
+              <a href={site.resume} download>
+                Download CV
+              </a>
+            </li>
+          )
         }
       </ul>
     </div>
@@ -36,95 +44,52 @@ import { site } from '../data/site';
 </section>
 
 <style>
-  .panel {
-    position: relative;
-    overflow: hidden;
-    text-align: center;
-    padding: clamp(2.5rem, 7vw, 5rem) clamp(1.25rem, 5vw, 4rem);
-    border-radius: calc(var(--radius) * 1.5);
-    border: 1px solid transparent;
-    background:
-      radial-gradient(ellipse 80% 60% at 50% 0%, color-mix(in srgb, var(--accent) 14%, transparent), transparent 70%) padding-box,
-      linear-gradient(var(--surface), var(--surface)) padding-box,
-      conic-gradient(from var(--angle), var(--accent), var(--accent-2), #c084fc, var(--accent)) border-box;
-    animation: border-spin 6s linear infinite;
-    isolation: isolate;
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 2.5rem clamp(2rem, 6vw, 6rem);
+    align-items: end;
   }
-  .panel::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background-image:
-      linear-gradient(var(--border) 1px, transparent 1px),
-      linear-gradient(90deg, var(--border) 1px, transparent 1px);
-    background-size: 40px 40px;
-    opacity: 0.35;
-    mask-image: radial-gradient(ellipse 60% 70% at 50% 100%, #000, transparent 70%);
-    -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 100%, #000, transparent 70%);
+  .title {
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    max-width: 14em;
   }
-  @property --angle {
-    syntax: '<angle>';
-    initial-value: 0deg;
-    inherits: false;
-  }
-  @keyframes border-spin {
-    to {
-      --angle: 360deg;
-    }
-  }
-  .glow {
-    position: absolute;
-    inset: auto -20% -60% -20%;
-    height: 120%;
-    z-index: -1;
-    background: radial-gradient(ellipse at center, var(--glow), transparent 60%);
-  }
-  .lead {
+  .lede {
+    margin-top: 1.25rem;
     max-width: 34rem;
-    margin: 1.1rem auto 0;
+    color: var(--ink-2);
+    font-size: 1.1rem;
   }
   .actions {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin-top: 2rem;
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
   }
-  .copy {
-    cursor: pointer;
-    color: var(--text);
-    font: inherit;
-    font-weight: 600;
-    font-size: 0.95rem;
-  }
-  .socials {
+  .links {
     display: flex;
-    justify-content: center;
     flex-wrap: wrap;
     gap: 0.5rem 1.5rem;
-    margin-top: 2.25rem;
-    font-size: 0.93rem;
-  }
-  .socials a {
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+    width: 100%;
+    font-size: 0.92rem;
     color: var(--muted);
-    transition: color 0.2s;
   }
-  .socials a:hover {
-    color: var(--accent);
+  .links a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-color: var(--rule-strong);
+    text-underline-offset: 4px;
+  }
+  .links a:hover {
+    text-decoration-color: var(--accent);
+  }
+
+  @media (max-width: 860px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
   }
 </style>
-
-<script>
-  const btn = document.querySelector<HTMLButtonElement>('[data-copy]');
-  const label = btn?.querySelector<HTMLElement>('[data-copy-label]');
-  btn?.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(btn.dataset.copy!);
-      label!.textContent = 'Copied ✓';
-    } catch {
-      label!.textContent = btn.dataset.copy!;
-    }
-    setTimeout(() => (label!.textContent = 'Copy email'), 2000);
-  });
-</script>

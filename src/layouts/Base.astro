@@ -10,7 +10,7 @@ interface Props {
   description?: string;
 }
 
-const { title = `${site.name} | ${site.role}`, description = site.description } = Astro.props;
+const { title = `${site.name} | Web Developer`, description = site.description } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
 const ogImage = new URL('/og.png', Astro.site ?? site.url).href;
 
@@ -18,7 +18,8 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: site.name,
-  jobTitle: site.role,
+  jobTitle: 'Web Developer, Project Technical Lead',
+  knowsAbout: ['WordPress', 'Elementor', 'ClickFunnels', 'GoHighLevel'],
   url: site.url,
   email: `mailto:${site.email}`,
   address: { '@type': 'PostalAddress', addressCountry: 'PH' },
@@ -37,8 +38,7 @@ const jsonLd = {
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#f8f9fc" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1011" />
     <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
 
     <meta property="og:type" content="website" />
@@ -53,14 +53,14 @@ const jsonLd = {
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
-    <!-- Runs before paint: sets theme + enables reveal animations without a flash. -->
+    <!-- Runs before paint: sets theme (dark by default) without a flash. -->
     <script is:inline>
       (() => {
         const root = document.documentElement;
         root.classList.add('js');
         let theme = null;
         try { theme = localStorage.getItem('theme'); } catch {}
-        if (!theme) theme = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        if (theme !== 'light' && theme !== 'dark') theme = 'dark';
         root.dataset.theme = theme;
       })();
     </script>
@@ -69,39 +69,5 @@ const jsonLd = {
     <a class="skip-link" href="#main">Skip to content</a>
     <slot />
 
-    <script>
-      const els = document.querySelectorAll<HTMLElement>('[data-reveal]');
-      if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver(
-          (entries) => {
-            for (const entry of entries) {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                io.unobserve(entry.target);
-              }
-            }
-          },
-          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
-        );
-        els.forEach((el) => io.observe(el));
-      } else {
-        els.forEach((el) => el.classList.add('is-visible'));
-      }
-
-      // Card spotlight: feed the cursor position to CSS.
-      if (matchMedia('(hover: hover)').matches) {
-        document.addEventListener(
-          'pointermove',
-          (e) => {
-            const card = (e.target as Element).closest<HTMLElement>('.card');
-            if (!card) return;
-            const r = card.getBoundingClientRect();
-            card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-            card.style.setProperty('--my', `${e.clientY - r.top}px`);
-          },
-          { passive: true },
-        );
-      }
-    </script>
   </body>
 </html>

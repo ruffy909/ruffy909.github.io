@@ -1,0 +1,100 @@
+---
+import { platforms, alsoUse } from '../data/site';
+---
+
+<section class="platforms" id="platforms" aria-labelledby="platforms-title">
+  <h2 id="platforms-title" class="sr-only">Platforms I work on</h2>
+  <div class="wrap">
+    <ul class="list">
+      {
+        platforms.map((p) => (
+          <li>
+            <a href="#work" data-filter-link={p.id}>
+              <span class="name">{p.name}</span>
+              <span class="use">{p.use}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="also"><span class="muted">Also:</span> {alsoUse.join(', ')}</p>
+  </div>
+</section>
+
+<style>
+  .platforms {
+    background: var(--band);
+    border-bottom: 1px solid var(--rule);
+  }
+  .list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid var(--rule);
+  }
+  .list li + li {
+    border-left: 1px solid var(--rule);
+  }
+  .list a {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 1.35rem 1.5rem;
+    transition: background-color 0.2s;
+  }
+  .list li:first-child a {
+    padding-left: 0;
+  }
+  .list a:hover {
+    background: var(--raised);
+  }
+  .list li:first-child a:hover {
+    background: none;
+  }
+  .list a:hover .name {
+    color: var(--accent-ink);
+  }
+  .name {
+    font-weight: 700;
+    font-size: 1.05rem;
+    transition: color 0.2s;
+  }
+  .use {
+    color: var(--muted);
+    font-size: 0.88rem;
+    text-align: right;
+  }
+  .also {
+    padding-block: 0.9rem;
+    font-size: 0.92rem;
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 900px) {
+    .list {
+      grid-template-columns: 1fr 1fr;
+    }
+    .list li:nth-child(3) {
+      border-left: 0;
+    }
+    .list li:nth-child(n + 3) {
+      border-top: 1px solid var(--rule);
+    }
+    .list li:nth-child(odd) a {
+      padding-left: 0;
+    }
+  }
+  @media (max-width: 520px) {
+    .list {
+      grid-template-columns: 1fr;
+    }
+    .list li + li {
+      border-left: 0;
+      border-top: 1px solid var(--rule);
+    }
+    .list a {
+      padding-left: 0;
+      padding-right: 0;
+    }
+  }
+</style>

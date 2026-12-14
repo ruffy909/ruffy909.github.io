@@ -1,0 +1,27 @@
+---
+import { site } from '../data/site';
+---
+
+<button type="button" class="text-btn copy-email" data-copy={site.email}>
+  <span data-copy-label>{site.email}</span>
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12"></rect><path d="M5 15H3V3h12v2"></path></svg>
+  <span class="sr-only">Copy email address</span>
+</button>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+    const label = btn.querySelector<HTMLElement>('[data-copy-label]')!;
+    const email = btn.dataset.copy!;
+    let timer: number | undefined;
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(email);
+        label.textContent = 'Copied to clipboard';
+      } catch {
+        label.textContent = 'Copy failed, select the address instead';
+      }
+      clearTimeout(timer);
+      timer = window.setTimeout(() => (label.textContent = email), 2200);
+    });
+  });
+</script>
